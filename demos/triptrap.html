@@ -1,47 +1,91 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TripTrap · Tahiti</title>
-    <link rel="icon" href="sprites/goal_tahiti.png" />
-    <link rel="stylesheet" href="triptrap.css" />
-    <script defer src="tahiti.js"></script>
-    <script defer src="triptrap.js"></script>
-  </head>
-  <body>
-    <main>
-      <header>
-        <h1>
-          TripTrap
-          <span>/ Tahiti</span>
-        </h1>
-        <a href="https://github.com/Juzh-tech/2D-Trap-Game">GitHub ↗</a>
-      </header>
-      <div class="hud">
-        <strong id="level">Démo web · Niveau 01</strong>
-        <output id="deaths" aria-live="off"></output>
-        <time>03:00</time>
-        <button id="pause" disabled>Pause</button>
-      </div>
-      <div class="stage">
-        <canvas
-          width="960"
-          height="544"
-          aria-label="TripTrap · Tahiti"
-        ></canvas>
-        <div id="overlay">
-          <h2>Tahiti</h2>
-          <p id="message" role="status"></p>
-          <button id="start" disabled>…</button>
-        </div>
-      </div>
-      <div class="pad">
-        <button id="left">←</button>
-        <button id="right">→</button>
-        <button id="jump">↑ Sauter</button>
-      </div>
-      <p id="guide"></p>
-    </main>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TripTrap · Julien Zheng</title>
+<script>
+if(location.protocol==='file:')location.replace('https://juzh-tech.github.io/Portfolio/demos/triptrap.html'+location.search);
+</script>
+<link rel="icon" href="assets/assets/sprites/player_tahiti_idle_0.png">
+<style>
+@font-face{font-family:Manrope;src:url(../assets/manrope-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#100e10;color:#fff4dc;font:14px Manrope,system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center;user-select:none;overscroll-behavior:none}
+main{width:min(96vw,1280px,calc((100dvh - 110px)*1.7647))}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:52px}
+strong{font-size:17px;letter-spacing:.13em}
+em{color:#ff994b;font-style:normal}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;touch-action:none}
+button{border:1px solid #56433a;border-radius:8px;background:#281e1b;min-height:36px;padding:4px 12px}
+button:active,button.on{color:#100e10;background:#ff994b}
+canvas{display:block;width:100%!important;height:auto!important;aspect-ratio:30/17;image-rendering:pixelated;background:black;outline:none;touch-action:none}
+section{position:relative}
+#loading{position:absolute;inset:0;display:grid;place-content:center;background:#191414;text-align:center;pointer-events:none;color:#ff994b}
+footer{height:52px;color:#dacbc1;font-size:13px}
+nav{display:none}
+@media(pointer:coarse),(max-width:760px){
+ main{width:min(98vw,calc((100dvh - 114px)*1.7647))}
+ header{height:44px;font-size:12px}
+ footer{display:none}
+ nav{display:flex;justify-content:center;height:68px}
+ nav button{min-width:44px;height:50px;flex:1;font-size:20px;padding:0}
+ nav button:last-child{background:#ff994b;color:#100e10;font-weight:bold}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ main{width:min(calc(100vw - 210px),calc((100dvh - 46px)*1.7647))}
+ nav{position:fixed;inset:50% 4px auto;justify-content:space-between;pointer-events:none}
+ nav button{flex:none;pointer-events:auto}
+ nav button:nth-child(3){margin-left:auto}
+ nav button:nth-child(4){position:absolute;right:52px;bottom:70px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>TRIP<em>TRAP</em></strong><div>
+<button data-key="27">Échap</button>
+<button data-key="77">Son</button>
+<button id="full" aria-label="Plein écran">⛶</button>
+</div></header>
+<section><canvas id="canvas" width="960" height="544" tabindex="0" aria-label="TripTrap"></canvas>
+<div id="loading" role="status">Chargement du jeu…</div></section>
+<nav><button data-key="37">←</button><button data-key="39">→</button><button data-key="40">↓</button><button data-key="38">↑</button><button data-key="13">↵</button></nav>
+<footer><span>↑ ↓ Pays · Entrée pour jouer</span><span>← → Courir · Espace pour sauter</span><a href="game.html">Version PC ↗</a></footer>
+</main>
+<script>
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const loading=document.querySelector('#loading'), canvas=document.querySelector('canvas');
+if(en){
+ document.documentElement.lang='en';
+ document.querySelector('[data-key="27"]').textContent='Esc';
+ document.querySelector('[data-key="77"]').textContent='Sound';
+ document.querySelector('#full').ariaLabel='Fullscreen';
+ loading.textContent='Loading game…';
+ document.querySelector('footer').innerHTML='<span>↑ ↓ Country · Enter to play</span><span>← → Run · Space to jump</span><a href="game.html?lang=en">Desktop version ↗</a>';
+}
+document.querySelector('#full').onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else await document.documentElement.requestFullscreen();
+};
+if(!document.fullscreenEnabled)document.querySelector('#full').hidden=true;
+for(const button of document.querySelectorAll('[data-key]')){
+ const keyCode=Number(button.dataset.key);
+ const send=type=>document.dispatchEvent(new KeyboardEvent(type,{bubbles:true,keyCode,which:keyCode}));
+ button.onpointerdown=e=>{
+  e.preventDefault();button.setPointerCapture(e.pointerId);
+  button.classList.add('on');send('keydown');
+ };
+ button.onlostpointercapture=()=>{button.classList.remove('on');send('keyup')};
+ button.onclick=e=>{if(e.detail===0){send('keydown');requestAnimationFrame(()=>send('keyup'))}};
+}
+window.addEventListener('keydown',e=>{if([32,37,38,39,40].includes(e.keyCode))e.preventDefault()},true);
+function fail(){loading.textContent=en?'Unable to load. Enable WebGL and reload.':'Chargement impossible. Active WebGL et recharge la page.'}
+window.addEventListener('error',fail);
+window.addEventListener('load',()=>{
+ try{main()}catch(err){fail();throw err}
+});
+</script>
+<script src="app.js" onerror="fail()"></script>
+</body></html>

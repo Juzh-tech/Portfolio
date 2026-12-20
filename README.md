@@ -1,6 +1,6 @@
 # Julien Zheng — Data & AI Governance
 
-Ouvrir index.html dans un navigateur. Le site fonctionne sans installation, sans compilation et sans connexion Internet. Pour le partager, extraire l’archive entière en conservant le dossier assets.
+Ouvrir index.html dans un navigateur. Pour jouer à TripTrap, servir le dossier en HTTP ou utiliser https://juzh-tech.github.io/Portfolio/demos/triptrap.html . Pour le partager, extraire l’archive entière en conservant le dossier assets.
 
 ## Modifier le contenu
 
@@ -24,8 +24,8 @@ Les huit escales suivent le défilement natif dans les deux sens. Les liens #cha
 Le dossier demos doit rester à côté de index.html et en.html. Les démos fonctionnent localement sans base SQL, compte, service externe ni installation.
 
 - Job Boarding reprend la palette et les fonctions de recherche de https://github.com/Juzh-tech/Job-board (dd08258). offers.js contient 78 annonces publiées extraites de sql/seed.sql, réparties entre France, Espagne et Royaume-Uni. Seuls les champs publics utiles à la recherche ont été repris. Le parcours de candidature et les espaces privés ne sont pas inclus.
-- TripTrap est une adaptation JavaScript du premier niveau de https://github.com/Juzh-tech/2D-Trap-Game (255f44f). Elle reprend la carte de Tahiti, les graphismes et les paramètres de déplacement et de gravité du projet. Les pièges sont simplifiés, les étoiles restent sur place et les noix de coco tombent à l’approche du personnage. Le jeu Java complet avec ses huit niveaux reste accessible sur GitHub.
-- Les démos ouvrent leur interface anglaise avec le paramètre ?lang=en. Les descriptions des offres restent dans la langue du marché sélectionné.
+- TripTrap est compilé depuis le code Java de Juzh-tech/2D-Trap-Game (255f44f) avec libGDX 1.14.2 et gdx-teavm 1.7.1. Les huit pays, sprites et sons sont inclus. Le lanceur web adapte la lecture des sauts de ligne dans LevelLoader. Utilisez les flèches haut/bas puis Entrée. En jeu, déplacez-vous avec les flèches, sautez avec Haut ou Espace, M pour le son, Échap pour le menu.
+- Les commandes web ouvrent leur interface anglaise (le jeu original reste en français) avec le paramètre ?lang=en. Les descriptions des offres restent dans la langue du marché sélectionné.
 
 ## Versions intégrales
 
