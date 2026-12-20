@@ -1,5 +1,7 @@
 # Julien Zheng — Data & AI Governance
 
+**[Voir le portfolio en ligne](https://juzh-tech.github.io/Portfolio/)**
+
 Ouvrir index.html dans un navigateur. Pour jouer à TripTrap, servir le dossier en HTTP ou utiliser https://juzh-tech.github.io/Portfolio/demos/triptrap.html . Pour le partager, extraire l’archive entière en conservant le dossier assets.
 
 ## Modifier le contenu
