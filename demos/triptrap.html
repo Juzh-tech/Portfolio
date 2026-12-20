@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TripTrap · Tahiti</title>
+    <link rel="icon" href="sprites/goal_tahiti.png" />
+    <link rel="stylesheet" href="triptrap.css" />
+    <script defer src="tahiti.js"></script>
+    <script defer src="triptrap.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          TripTrap
+          <span>/ Tahiti</span>
+        </h1>
+        <a href="https://github.com/Juzh-tech/2D-Trap-Game">GitHub ↗</a>
+      </header>
+      <div class="hud">
+        <strong id="level">Démo web · Niveau 01</strong>
+        <output id="deaths" aria-live="off"></output>
+        <time>03:00</time>
+        <button id="pause" disabled>Pause</button>
+      </div>
+      <div class="stage">
+        <canvas
+          width="960"
+          height="544"
+          aria-label="TripTrap · Tahiti"
+        ></canvas>
+        <div id="overlay">
+          <h2>Tahiti</h2>
+          <p id="message" role="status"></p>
+          <button id="start" disabled>…</button>
+        </div>
+      </div>
+      <div class="pad">
+        <button id="left">←</button>
+        <button id="right">→</button>
+        <button id="jump">↑ Sauter</button>
+      </div>
+      <p id="guide"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Job Boarding · Démo</title>
+    <link rel="icon" href="../assets/jz.svg" />
+    <link rel="stylesheet" href="jobs.css" />
+    <script defer src="offers.js"></script>
+    <script defer src="jobs.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>Job Boarding</strong>
+      <a href="https://github.com/Juzh-tech/Job-board">GitHub ↗</a>
+    </header>
+    <main>
+      <h1>Trouvez le poste qui vous correspond</h1>
+      <p id="note">
+        Démo de recherche · Offres fictives du projet, sans dépôt de
+        candidature.
+      </p>
+      <form>
+        <input
+          type="search"
+          id="query"
+          placeholder="Poste, entreprise, mot-clé"
+        />
+        <input type="search" id="city" placeholder="Ville, télétravail" />
+        <select id="country" aria-label="Pays">
+          <option value="FR">France</option>
+          <option value="ES">Espagne</option>
+          <option value="GB">Royaume-Uni</option>
+        </select>
+        <select id="type" aria-label="Contrat"></select>
+        <button id="clear" type="reset">Réinitialiser</button>
+      </form>
+      <p id="count" role="status"></p>
+      <div class="columns">
+        <div id="results"></div>
+        <article tabindex="-1" hidden></article>
+      </div>
+    </main>
+  </body>
+</html>

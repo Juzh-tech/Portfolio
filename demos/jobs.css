@@ -1,0 +1,145 @@
+@font-face {
+  font-family: Manrope;
+  src: url(../assets/manrope-latin-wght-normal.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f0e6;
+  color: #0b1f3a;
+  font:
+    500 16px/1.6 Manrope,
+    sans-serif;
+}
+header {
+  background: #0b1f3a;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header strong {
+  font-size: 23px;
+  letter-spacing: -0.05em;
+}
+a {
+  color: inherit;
+}
+main {
+  width: min(90%, 1170px);
+  margin: 50px auto;
+}
+h1 {
+  text-align: center;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+#note {
+  text-align: center;
+  color: #655f68;
+}
+form {
+  display: grid;
+  grid-template-columns: 1.6fr 1.15fr 1fr 1fr auto;
+  gap: 8px;
+  margin: 32px 0;
+}
+input,
+select,
+button,
+article {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #ded5c7;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 12px;
+}
+button {
+  cursor: pointer;
+}
+#clear,
+article button {
+  background: #7b2d3e;
+  color: white;
+  font-weight: 700;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 26px;
+  align-items: start;
+}
+#results {
+  display: grid;
+  gap: 12px;
+}
+#results button {
+  padding: 21px;
+  text-align: left;
+  border-radius: 18px;
+  display: grid;
+  gap: 6px;
+}
+#results button:hover,
+#results button[aria-pressed="true"] {
+  border-color: #7b2d3e;
+  box-shadow: inset 4px 0 #7b2d3e;
+}
+b {
+  font-size: 19px;
+}
+small {
+  color: #7b2d3e;
+  font-weight: 800;
+}
+article {
+  position: sticky;
+  top: 20px;
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: 20px;
+}
+h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 12px 0;
+}
+article strong {
+  background: #f9edc9;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+article button {
+  display: none;
+}
+@media (max-width: 850px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+  #query {
+    grid-column: span 2;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  article {
+    position: static;
+  }
+  article button {
+    display: block;
+    margin-bottom: 24px;
+  }
+  body.detail #results {
+    display: none;
+  }
+  body:not(.detail) article {
+    display: none;
+  }
+}
